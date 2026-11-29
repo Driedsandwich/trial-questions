@@ -181,6 +181,8 @@ Following this project's requirements, no static copies of trial records are shi
 
 Code is MIT licensed. That license does not relicense registry data or third-party source content. The glossary contains short original paraphrases with attribution links, not copies of entire reference pages.
 
+The distributed web app emits `THIRD_PARTY_NOTICES.txt` on every build through the Vite plugin in `scripts/third-party-notices.mjs`.
+
 ## Evaluation and limitations
 
 [eval/RESULTS.md](eval/RESULTS.md) contains measured results from five conditions and ten distinct recruiting records per condition, with sample IDs, denominators, observed heading spellings, numeric-check failures, and paired Flesch–Kincaid grades. The evaluation uses a **synthetic** age of 45 and sex FEMALE, never a real patient's information. Source snapshots are deleted; IDs and aggregate/derived measurements remain. Later runs can differ because registry data changes. Flesch–Kincaid uses an explicitly documented syllable heuristic and is not a patient-comprehension score. The report does not claim parser accuracy against a clinician-labeled dataset.

@@ -1003,6 +1003,9 @@ export function App() {
           <a href="https://clinicaltrials.gov" target="_blank" rel="noreferrer">
             Data from ClinicalTrials.gov <Icon name="external" size={13} />
           </a>
+          <a href="./THIRD_PARTY_NOTICES.txt" target="_blank" rel="noreferrer">
+            Third-party notices
+          </a>
           <span>Built for better questions.</span>
           <button className="text-button" onClick={() => setAgentsOpen(true)}>
             For AI agents · MCP tools <Icon name="arrow" size={15} />
