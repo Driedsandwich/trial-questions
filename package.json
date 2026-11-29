@@ -23,6 +23,7 @@
   "scripts": {
     "build": "npm run build:core && tsc -p tsconfig.web.json && vite build",
     "test": "vitest run",
+    "test:notices": "node --test scripts/third-party-notices.selftest.mjs scripts/third-party-notices.rebuild.selftest.mjs",
     "start": "tsx mcp/server.ts",
     "mcp": "tsx mcp/server.ts",
     "eval": "tsx eval/run.ts",
