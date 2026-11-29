@@ -114,6 +114,13 @@ function thirdPartyNotices(options = {}) {
       if (!projectRoot) projectRoot = config.root;
       ownName ??= readJson(join(projectRoot, 'package.json'))?.name;
     },
+    buildStart() {
+      // A reused plugin instance (watch mode) starts each main build fresh.
+      // Worker builds run inside a main build and must keep what it collected.
+      if (this.meta?.rollupVersion && this.environment?.config?.isWorker) return;
+      sharedPackages.clear();
+      emitted = false;
+    },
     generateBundle(_outputOptions, bundle) {
       const ids = [];
       for (const output of Object.values(bundle)) {
