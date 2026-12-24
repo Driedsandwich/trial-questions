@@ -70,5 +70,14 @@ it('starts the real stdio server, initializes MCP and lists both tools', async (
     const misspelled = await client.callTool({ name: 'search_trials', arguments: { conditions: 'asthma' } });
     expect(misspelled.isError).toBe(true);
     expect(JSON.stringify(misspelled.content)).toContain('conditions');
+    for (const [name, args, message] of [
+      ['search_trials', { conditions: 'asthma' }, /"conditions"[^]*condition \(optional\)/],
+      ['get_trial_checklist', { nct_id: 'NCT01234567' }, /"nct_id"[^]*nctId \(required\)/],
+      ['get_trial_checklist', {}, /nctId \(required\)/],
+    ] as const) {
+      const refused = await client.callTool({ name, arguments: args });
+      expect(refused.isError, name).toBe(true);
+      expect((refused.content as { text: string }[])[0]!.text).toMatch(message);
+    }
   } finally { await client.close(); }
 }, 15_000);
