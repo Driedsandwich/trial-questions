@@ -66,5 +66,9 @@ it('starts the real stdio server, initializes MCP and lists both tools', async (
     expect(result.tools.every(t => t.annotations?.readOnlyHint)).toBe(true);
     const bad = await client.callTool({ name: 'get_trial_checklist', arguments: { nctId: 'invalid' } });
     expect(bad.isError).toBe(true);
+    // A misspelled filter must fail instead of searching without it.
+    const misspelled = await client.callTool({ name: 'search_trials', arguments: { conditions: 'asthma' } });
+    expect(misspelled.isError).toBe(true);
+    expect(JSON.stringify(misspelled.content)).toContain('conditions');
   } finally { await client.close(); }
 }, 15_000);
