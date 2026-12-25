@@ -1,6 +1,6 @@
 # UI screenshot artifacts
 
-Planned live URL: <https://driedsandwich.github.io/trial-questions/> (publication is an owner action).
+Live demo: <https://driedsandwich.github.io/trial-questions/>.
 
 Capture fresh screenshots with `scripts/capture-ui.mjs`, following the root README. Pass an output directory **outside this repository**. Live trial records are not bundled with the application or committed as screenshots.
 

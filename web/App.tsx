@@ -1164,10 +1164,6 @@ export function App() {
         >
           README &amp; configuration example <Icon name="external" size={17} />
         </a>
-        <p className="small">
-          The repository link will be public when its owner publishes the
-          repository.
-        </p>
       </dialog>
     </>
   );
